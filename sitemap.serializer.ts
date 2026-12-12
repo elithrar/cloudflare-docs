@@ -70,7 +70,7 @@ async function getLastmodViaGitShell(...dirs: string[]) {
  * Looks for content in `src/content/docs` (MDX pages).
  * @returns Relative file path or null if not found
  */
-function getSourceFile(item: SitemapItem) {
+function getSourceFile(item: Pick<SitemapItem, "url">) {
 	const url = new URL(item.url);
 	// Remove trailing slash
 	const pathname = url.pathname.replace(/\/$/, "");
@@ -95,7 +95,7 @@ function getSourceFile(item: SitemapItem) {
 export function createSitemapLastmodSerializer() {
 	let lastModMetadata: Map<string, Date> | undefined = undefined;
 	const currentDateString = new Date().toISOString();
-	return async (item: SitemapItem) => {
+	return async <T extends Pick<SitemapItem, "url" | "lastmod">>(item: T) => {
 		const filePath = getSourceFile(item);
 		// Only calculate metadata once
 		if (lastModMetadata === undefined) {

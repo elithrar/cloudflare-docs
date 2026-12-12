@@ -220,10 +220,7 @@ const integrations = [
 			serialize: async (item) =>
 				isExcludedFromSitemap(item.url)
 					? undefined
-					: serializeSitemapLastmod(
-							// nominal-only gap between nimbus-docs and @astrojs/sitemap types
-							item as Parameters<typeof serializeSitemapLastmod>[0],
-						),
+					: serializeSitemapLastmod(item),
 		},
 		// Partial resolution ( <Render file="..." product="..." /> ) is handled
 		// entirely by our own Render.astro component via astro:content's
